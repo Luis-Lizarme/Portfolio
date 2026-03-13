@@ -1,0 +1,29 @@
+<header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md z-[1000] shadow-sm">
+  <nav class="flex justify-between items-center h-[70px] px-8 max-w-[1200px] mx-auto">
+    <a routerLink="/" class="text-2xl font-bold text-black tracking-tighter cursor-pointer">Luis Lizarme</a>
+    
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex gap-8">
+      <li><a routerLink="/" fragment="about" class="font-medium text-[0.95rem] text-gray-800 hover:text-blue-500 transition-colors cursor-pointer">Sobre mí</a></li>
+      <li><a routerLink="/" fragment="projects" class="font-medium text-[0.95rem] text-gray-800 hover:text-blue-500 transition-colors cursor-pointer">Proyectos</a></li>
+      <li><a routerLink="/" fragment="skills" class="font-medium text-[0.95rem] text-gray-800 hover:text-blue-500 transition-colors cursor-pointer">Habilidades</a></li>
+      <li><a routerLink="/" fragment="contact" class="font-medium text-[0.95rem] text-gray-800 hover:text-blue-500 transition-colors cursor-pointer">Contacto</a></li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden flex flex-col gap-[5px] cursor-pointer hamburger" [class.toggle]="isMenuOpen" (click)="toggleMenu()">
+      <span class="block w-[25px] h-[2px] bg-black transition-all duration-300"></span>
+      <span class="block w-[25px] h-[2px] bg-black transition-all duration-300"></span>
+      <span class="block w-[25px] h-[2px] bg-black transition-all duration-300"></span>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div class="absolute top-[70px] left-0 w-full bg-white flex-col p-8 shadow-lg text-center gap-6 md:hidden transition-all duration-300 ease-in-out"
+         [class.flex]="isMenuOpen" [class.hidden]="!isMenuOpen">
+      <a routerLink="/" fragment="about" (click)="toggleMenu()" class="font-medium text-lg text-gray-800 hover:text-blue-500 py-2 cursor-pointer">Sobre mí</a>
+      <a routerLink="/" fragment="projects" (click)="toggleMenu()" class="font-medium text-lg text-gray-800 hover:text-blue-500 py-2 cursor-pointer">Proyectos</a>
+      <a routerLink="/" fragment="skills" (click)="toggleMenu()" class="font-medium text-lg text-gray-800 hover:text-blue-500 py-2 cursor-pointer">Habilidades</a>
+      <a routerLink="/" fragment="contact" (click)="toggleMenu()" class="font-medium text-lg text-gray-800 hover:text-blue-500 py-2 cursor-pointer">Contacto</a>
+    </div>
+  </nav>
+</header>

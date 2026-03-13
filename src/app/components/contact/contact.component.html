@@ -1,0 +1,94 @@
+<section appFadeIn id="contact" class="bg-[#f5f5f7] py-24">
+  <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-4xl font-semibold tracking-tight text-black md:text-5xl">Contacto</h2>
+      <p class="mt-4 text-lg text-gray-600 md:text-2xl">
+        Si tienes una idea, una colaboracion o un proyecto en mente, conversemos.
+      </p>
+    </div>
+
+    <form
+      #contactForm="ngForm"
+      (ngSubmit)="submitForm(contactForm)"
+      class="mx-auto mt-14 max-w-3xl rounded-[28px] bg-white px-6 py-7 text-left shadow-[0_30px_80px_rgba(15,23,42,0.06)] md:px-10 md:py-10"
+    >
+      <div class="grid gap-5 md:grid-cols-2">
+        <label class="block">
+          <span class="mb-2 block text-sm font-medium text-gray-500">Nombre</span>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="formData.name"
+            required
+            class="w-full rounded-2xl border border-black/10 bg-[#fbfbfc] px-5 py-4 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-black/20 focus:bg-white focus:ring-4 focus:ring-black/5"
+            placeholder="Tu nombre"
+          />
+        </label>
+
+        <label class="block">
+          <span class="mb-2 block text-sm font-medium text-gray-500">Correo</span>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="formData.email"
+            required
+            email
+            class="w-full rounded-2xl border border-black/10 bg-[#fbfbfc] px-5 py-4 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-black/20 focus:bg-white focus:ring-4 focus:ring-black/5"
+            placeholder="tu.correo@ejemplo.com"
+          />
+        </label>
+      </div>
+
+      <label class="mt-5 block">
+        <span class="mb-2 block text-sm font-medium text-gray-500">Mensaje</span>
+        <textarea
+          name="message"
+          [(ngModel)]="formData.message"
+          required
+          rows="6"
+          class="w-full resize-none rounded-2xl border border-black/10 bg-[#fbfbfc] px-5 py-4 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-black/20 focus:bg-white focus:ring-4 focus:ring-black/5"
+          placeholder="Cuentame sobre tu proyecto"
+        ></textarea>
+      </label>
+
+      <div class="mt-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-xl space-y-2 text-sm leading-6 text-gray-500">
+          <p>Este formulario enviara tu mensaje directamente a {{ contactEmail }}.</p>
+
+          <p *ngIf="submitMessage" class="text-green-600">
+            {{ submitMessage }}
+          </p>
+
+          <p *ngIf="submitError" class="text-red-600">
+            {{ submitError }}
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="contactForm.invalid || isSending"
+          class="inline-flex min-w-[180px] items-center justify-center rounded-full bg-black px-8 py-3.5 text-sm font-medium text-white transition hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ isSending ? 'Enviando...' : 'Enviar mensaje' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="mt-12 flex justify-center gap-8">
+      <a
+        href="#"
+        target="_blank"
+        class="text-lg font-medium text-gray-700 transition-colors hover:text-blue-500"
+      >
+        LinkedIn
+      </a>
+      <a
+        href="#"
+        target="_blank"
+        class="text-lg font-medium text-gray-700 transition-colors hover:text-blue-500"
+      >
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
